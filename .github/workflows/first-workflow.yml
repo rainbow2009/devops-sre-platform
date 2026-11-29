@@ -136,14 +136,14 @@ jobs:
         run: |
           docker run --rm \
             -v trivy-cache:/root/.cache \
-            -v "$RUNNER_TEMP:/scan:ro" \
             aquasec/trivy:0.76.2 \
             image \
-            --input /scan/security-control-hub-ci.tar \
+            --image-src remote \
             --scanners vuln \
             --severity HIGH,CRITICAL \
             --ignore-unfixed \
-            --exit-code 1
+            --exit-code 1 \
+            ghcr.io/rainbow2009/devops-sre-platform@sha256:9b2216909ea611ee8ce4e3e3f25ea8c489183ff39c1fb1f01a5f627b212c6c59
 
       - name: Upload Trivy vulnerability report
         if: ${{ always() }}
